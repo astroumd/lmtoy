@@ -3,6 +3,7 @@
 At the moment this is a discussion document. The source code for the
 webrun environment is currently in
 development in: https://github.com/lmtmc/pipeline_web
+(but there is also lmtoy_dispatch and lmt_web - confusing)
 
 During remote run we use
 WORK_LMT=/nese/toltec/dataprod_lmtslr/work_lmt_helpdesk/pipeline_web 
@@ -187,7 +188,7 @@ Command Line (CLI) equivalent commands are given where this makes sense:
    expects a PID below a WORK_LMT
 
 
-6. See also challenged at the end of this document
+6. See also challenges at the end of this document
 
 
 ## Example scenarios
