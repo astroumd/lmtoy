@@ -617,7 +617,7 @@ function lmtoy_seq1 {
 	    use_restfreq=""
 	else
 	    use_restfreq="--restfreq $restfreq"
-	    use_restfreq=""	    
+	    #use_restfreq=""	    
 	    echo "WARNING: resetting restfreq not supported yet"
 	fi
 	if [ $birdies_shift -ne 0 ]; then
@@ -1493,6 +1493,8 @@ function lmtoy_bs1 {
     spec=${src}_${obsnum}__${bank}.txt
     echo "LMTOY>> spectrum will be in $spec"
 
+    # @todo fix obs_list as done for SEQ/Ps
+
     # waterfall -> bs-2.png
     echo "LMTOY>> process_bs.py --obs_list $obsnum --pix_list $pix_list --use_cal --block -2 --stype $stype --bank $bank"
                   process_bs.py --obs_list $obsnum --pix_list $pix_list --use_cal --block -2 --stype $stype --bank $bank
@@ -1561,6 +1563,8 @@ function lmtoy_ps1 {
             exit 0
 	fi
 	echo "LMTOY>> 1MM overriding pix_list=$pix_list bank=$bank"
+    else
+	echo "LMTOY>> SEQ/Ps $obsnums"
     fi
 
     # log the version
@@ -1574,11 +1578,17 @@ function lmtoy_ps1 {
 
     spec=${src}_${obsnum}__${bank}.txt
     echo "LMTOY>> spectrum will be in $spec"
+
+    if [ -z "$obsnums" ]; then
+	obs_list=$obsnum         # single obsnum
+    else
+	obs_list=$obsnums        # combination
+    fi
     
     # full average final Ps spectrum
     sargs="--slice [-40,40]"
-    echo "LMTOY>> process_ps.py --obs_list $obsnum --pix_list $pix_list --use_cal --stype $stype --bank $bank -o $spec $sargs"
-                  process_ps.py --obs_list $obsnum --pix_list $pix_list --use_cal --stype $stype --bank $bank -o $spec $sargs
+    echo "LMTOY>> process_ps.py --obs_list $obs_list --pix_list $pix_list --use_cal --stype $stype --bank $bank -o $spec $sargs"
+                  process_ps.py --obs_list $obs_list --pix_list $pix_list --use_cal --stype $stype --bank $bank -o $spec $sargs
     title="LMT Spectrum $instrument/$obspgm"
     seq_spectra.py -t "$title $bank" -y seq.spectra__${bank}.png $spec
     seq_spectra.py -t "$title $bank" -y seq.spectra__${bank}.svg $spec
