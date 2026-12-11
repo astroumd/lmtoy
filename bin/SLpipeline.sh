@@ -10,7 +10,7 @@
 #  @todo   optional PI parameters
 #          option to have a data+time ID in the name, by default it will be blank?
 
-_version="SLpipeline: 12-may-2026"
+_version="SLpipeline: 11-dec-2026"
 
 echo ""
 echo "LMTOY>> VERSION $(cat $LMTOY/VERSION)"
@@ -331,8 +331,15 @@ if [ $goal == "Science" ]; then
 	sleep $sleep
 	echo "$_lmtoy_args" >> $pdir/lmtoy_args.log
 	#
-	echo "LMTOY>> seqps_pipeline.sh pdir=$pdir $*"
-	$time         seqps_pipeline.sh pdir=$pdir $*     > $pdir/lmtoy_$obsnum.log 2>&1
+	if [ $obsnums = 0 ]; then
+	    echo "LMTOY>> seqps_pipeline.sh pdir=$pdir $*"
+	    $time         seqps_pipeline.sh pdir=$pdir $*     > $pdir/lmtoy_$obsnum.log 2>&1
+	else
+	    obsnum=${on0}_${on1}
+	    cd $WORK_LMT
+	    echo "LMTOY>> seqps_combine.sh             $*"
+	    $time         seqps_combine.sh             $*    > $pdir/lmtoy_$obsnum.log 2>&1
+	fi
 	seq_summary.sh $pdir/lmtoy_$obsnum.log
 	lmtoy_date >> $pdir/date.log
 	cp $pdir/lmtoy_$obsnum.log $pdir/lmtoy_$obsnum_$ldate.log
