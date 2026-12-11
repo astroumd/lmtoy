@@ -32,6 +32,7 @@ pix_list=10       # the on-source beam
 stype=2
 rms_cut=-4
 bank=-1           # -1 means all banks 0..numbands-1
+#numbands=2        # PJT hack
 #--HELP
 
 # @todo
